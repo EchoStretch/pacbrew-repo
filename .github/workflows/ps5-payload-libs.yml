@@ -1,3 +1,4 @@
+
 name: ps5-payload-libs
 
 on:
@@ -7,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.ref }}-${{ github.event_name  }}
+  group: ${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
@@ -21,13 +22,22 @@ jobs:
     - name: Setup
       run: |
         sudo apt update
-        sudo apt install cmake pkg-config meson clang-22 lld-22
-        sudo apt install llvm-22-dev libclang-22-dev libclang-cpp22-dev
-        sudo apt install libclc-22-dev libllvmspirvlib-22-dev
-        sudo apt install build-essential autoconf libtool yasm nasm bison flex
-        sudo apt install smpq gperf pkgconf libarchive-tools autopoint po4a git curl doxygen
-        sudo apt install makepkg pacman-package-manager python3-mako python3-glad
-        sudo apt install spirv-tools glslang-tools python3-packaging
+
+        # LLVM 22
+        sudo apt install -y cmake pkg-config meson clang-22 lld-22
+        sudo apt install -y llvm-22-dev libclang-22-dev libclang-cpp22-dev
+        sudo apt install -y libclc-22-dev libllvmspirvlib-22-dev
+
+        # Mesa dependencies
+        sudo apt install -y libdrm-dev libudev-dev
+        sudo apt install -y spirv-tools spirv-tools-dev glslang-tools python3-packaging
+
+        # Build dependencies
+        sudo apt install -y build-essential autoconf libtool yasm nasm bison flex
+        sudo apt install -y smpq gperf pkgconf libarchive-tools autopoint po4a git curl doxygen
+        sudo apt install -y makepkg pacman-package-manager python3-mako python3-glad
+
+        # Meson
         sudo python3 -m pip install --break-system-packages 'meson>=1.4.0'
 
     - name: Build artifacts
